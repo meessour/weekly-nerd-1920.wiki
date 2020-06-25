@@ -1,3 +1,12 @@
+### Introductie
+In dit artikel doe ik onderzoek over het programmatisch zetten van tekst op de klembord van de gebruiker. Normaal zou de gebruiker op handmatige wijze tekst moeten kopiëren via het contextmenu of door CRTL+C te gebruiken. Door dit programmatisch te doen kan je er voor zorgen dat tekst gekopieerd wordt zodra de gebruiker om (bijvoorbeeld) een knop drukt, of een bepaalde actie heeft uitgevoerd. 
+
+In mijn onderzoek hou ik rekening met de volgende punten:
+* Het moet op zo veel mogelijk browsers werken.
+* Als mogelijk is moet het proces van tekst kopiëren zonder onderbrekingen kunnen plaats vinden (bijv. geen autorisatie melding).
+* Het moet zo min mogelijk resources gebruiken.
+* De code moet begrijpelijk en te overzien zijn.
+
 ### Main events
 #### Eerste keuze (Async Clipboard API)
 
