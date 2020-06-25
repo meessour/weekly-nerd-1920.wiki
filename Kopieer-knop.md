@@ -1,4 +1,3 @@
-## Kopieer knop
 ### Main events
 #### Eerste keuze (Async Clipboard API)
 
