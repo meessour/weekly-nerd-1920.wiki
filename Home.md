@@ -4,7 +4,7 @@
 
 Voordelen:
 *	Tekst kan gekopieerd worden direct van een variabele waarde.
-*	Werkt asynchroon in javascript, dus het hindert niet andere processen.
+*	Werkt asynchroon in JavaScript, dus het hindert niet andere processen.
 *	Sinds Chrome 66 kunnen pagina's in actieve tabbladen zonder toestemming te geven, kopiëren naar het klembord van de gebruiker.
 
 Nadelen:
@@ -13,23 +13,23 @@ Nadelen:
 
 Werkt volgens caniuse.com. Dezelfde data is te zien op de developer.mozilla.org/
 
-![Image](./public/images/read-me/copy-support/first-choice.png)
+![Image](https://github.com/meessour/weekly-nerd-1920/blob/master/docs/images/copy-button-article/first-choice.png)
 
-![Image](./public/images/read-me/copy-support/first-choice-mozilla.png)
+![Image](https://github.com/meessour/weekly-nerd-1920/blob/master/docs/images/copy-button-article/first-choice-mozilla.png)
 
 Om te dubbel checkte of dit werkte heb ik het getest op Safari - Desktop, IE11 en iOS 13.3 – Safari. Uit deze tests bleek dit niet te werken op IE11 en Safari – Desktop. Wel werkte deze functionaliteit op Safari iOS 13.3 (iPhone 8) en Safari iOS 13.4 (iPad). Bewijzen:
 
 Safari iOS 13.4 (iPad):
 
-![Image](./public/images/read-me/copy-support/apple-proof-1.jpg)
+![Image](https://github.com/meessour/weekly-nerd-1920/blob/master/docs/images/copy-button-article/apple-proof-1.jpg)
 
 Safari iOS 13.3 (iPhone 8):
 
-![Image](./public/images/read-me/copy-support/apple-proof-2.jpg)
+![Image](https://github.com/meessour/weekly-nerd-1920/blob/master/docs/images/copy-button-article/apple-proof-2.jpg)
 
 Safari - Desktop:
 
-![Image](./public/images/read-me/copy-support/apple-proof-3.jpg)
+![Image](https://github.com/meessour/weekly-nerd-1920/blob/master/docs/images/copy-button-article/apple-proof-3.jpg)
 
 Dit zou betekenen dat het percentage tussen de 9.3% - 12.9% hoger komen te liggen. Het percentage zou dus liggen tussen de 81.1% en 84.7%.
 
@@ -41,7 +41,7 @@ Voordelen:
 *	Werkt op grotendeels van de browsers
 
 Nadelen:
-*	De code nodig om dit uit te voeren werkt synchroon. Dit betekent dat het de javascript op de pagina stopt tot de taak voltooid is.
+*	De code nodig om dit uit te voeren werkt synchroon. Dit betekent dat het de JavaScript op de pagina stopt tot de taak voltooid is.
 
 Hieronder meer uitleg over deze aanpak en hoe het gebruikt wordt.
 
@@ -61,7 +61,7 @@ Daarnaast wordt er gebruik gemaakt van Document API: copy event met daarin de Da
 ```javascript
 document.addEventListener('copy', (event) => {
     event.clipboardData.setData('text/plain', 'Desired Value');
-    event.preventDefault(); // default  ehavior is to copy any selected text});
+    event.preventDefault(); // default  behavior is to copy any selected text});
 });
 ```
 
@@ -76,63 +76,63 @@ Hieronder ga ik verder in op deze API’s
 
 Gelukkig wordt de execCommand bijna overall support en kan gebruikt worden door meer dan 95% van de gebruikers.
 
-![Image](./public/images/read-me/copy-support/research-1.png)
+![Image](https://github.com/meessour/weekly-nerd-1920/blob/master/docs/images/copy-button-article/research-1.png)
 
 De copy event wordt helaas door minder browsers ondersteund. Wel ligt het percentage hoger dan bij de Clipboard API (71%). Daarnaast werkt de copy event op meer browsers, zoals: Safari (vergeleken met Clipboard API). Als het niet aan de DataTransfer API lag, was dit de betere alternatief geweest. Hieronder een overzicht van de DataTransfer API.
 
-![Image](./public/images/read-me/copy-support/research-2.png)
+![Image](https://github.com/meessour/weekly-nerd-1920/blob/master/docs/images/copy-button-article/research-2.png)
 
-De setData command van de DataTransfer API wordt door veel browsers onderstuend, maar is toch maar te gebruiken bij de helft van de gebruiekrs.
+De setData command van de DataTransfer API wordt door veel browsers onderstuend, maar is toch maar te gebruiken bij de helft van de gebruikers.
 
-![Image](./public/images/read-me/copy-support/research-3.png)
+![Image](https://github.com/meessour/weekly-nerd-1920/blob/master/docs/images/copy-button-article/research-3.png)
 
-Dit komt omdat veel van de gebruikers oudere versies van chrome en firefox gebruiken, waar samen maarliefst een kwart van de grbuikers gebruik van maken.
+Dit komt omdat veel van de gebruikers oudere versies van chrome en Firefox gebruiken, waar samen maarliefst een kwart van de gebruikers gebruik van maken.
 
-![Image](./public/images/read-me/copy-support/research-4.png)
+![Image](https://github.com/meessour/weekly-nerd-1920/blob/master/docs/images/copy-button-article/research-4.png)
 
 #### Verificatie
 
-Ik vond het een beetje gek dus checkte ik dubbel op de developer.mozilla.org/ website, en daar bleek het op alle versies van chrome en firefox te werken. 
+Ik vond het een beetje gek dus checkte ik dubbel op de developer.mozilla.org/ website, en daar bleek het op alle versies van chrome en Firefox te werken. 
 
-![Image](./public/images/read-me/copy-support/verification-1.png)
+![Image](https://github.com/meessour/weekly-nerd-1920/blob/master/docs/images/copy-button-article/verification-1.png)
 
-Dus ik ging dat uit testen. Ik gebruik hiervoor een website genaamd browserstack.com om op oudere browsers te testen. In deze test gebruikte ik chrome verise 50. Ik ging naar een stackoverflow post waar een code snippet aanwezig was met de DataTransfer API (https://stackoverflow.com/a/36380702/11119707). In de snippet kun je op een knop klikken en vervolgens wordt de tijd geklopieerd naar je klembord. Bij de snippet is er een veld waar je je inhoud handmatig kan plakken. Na dat ik plakte zag ik de huidige tijd in het tekstvak. 
+Dus ik ging dat uit testen. Ik gebruik hiervoor een website genaamd browserstack.com om op oudere browsers te testen. In deze test gebruikte ik chrome versie 50. Ik ging naar een Stackoverflow post waar een code snippet aanwezig was met de DataTransfer API (https://stackoverflow.com/a/36380702/11119707). In de snippet kun je op een knop klikken en vervolgens wordt de tijd gekopieerd naar je klembord. Bij de snippet is er een veld waar je je inhoud handmatig kan plakken. Na dat ik plakte zag ik de huidige tijd in het tekstvak. 
 
-![Image](./public/images/read-me/copy-support/verification-2.png)
+![Image](https://github.com/meessour/weekly-nerd-1920/blob/master/docs/images/copy-button-article/verification-2.png)
 
-Dit betekent dat deze fucntioaliteit werkt op minimaal versie 50 van chrome. Volgens https://caniuse.com/usage-table wordt chrome het meest gebruikt bij gebruiekrs vanaf versie 63. Als het op versie 50 van chrome werkt datn werkt het bij grotendeels van de chrome grbiukers. Volgens https://caniuse.com/usage-table gebruiken de meeste gebruikers van firefox minimaal versie 72. Na dezelfde test te hebben uitgeoverd bleek het in deze versie ook te werken (zie afbeelding hierodnder).
+Dit betekent dat deze functionaliteit werkt op minimaal versie 50 van chrome. Volgens https://caniuse.com/usage-table wordt chrome het meest gebruikt bij gebruikers vanaf versie 63. Als het op versie 50 van chrome werkt, dan werkt het bij grotendeels van de chrome gebruikers. Volgens https://caniuse.com/usage-table gebruiken de meeste gebruikers van Firefox minimaal versie 72. Na dezelfde test te hebben uitgevoerd bleek het in deze versie ook te werken (zie afbeelding hieronder).
 
-![Image](./public/images/read-me/copy-support/verfication-3.png)
+![Image](https://github.com/meessour/weekly-nerd-1920/blob/master/docs/images/copy-button-article/verfication-3.png)
 
-Aangezien caniuse.com niet complete/foute data had probeerde ik deze code snippet uit te voeren op IOS Safari. Volgens caniuse.com en developers.mozilla was het onbekend of Document API: copy event werkte op IOS safari.
+Aangezien caniuse.com niet complete/foute data had probeerde ik deze code snippet uit te voeren op iOS Safari. Volgens caniuse.com en developers.mozilla was het onbekend of Document API: copy event werkte op iOS safari.
 
-![Image](./public/images/read-me/copy-support/verification-4.png)
+![Image](https://github.com/meessour/weekly-nerd-1920/blob/master/docs/images/copy-button-article/verification-4.png)
 
-DataTransfer API: setData zou niet eens werken op IOS-safari volgens dezelfde sites (zie afbeeldign hieronder).
+DataTransfer API: setData zou niet eens werken op iOS-safari volgens dezelfde sites (zie afbeelding hieronder).
 
-![Image](./public/images/read-me/copy-support/verification-5.png)
+![Image](https://github.com/meessour/weekly-nerd-1920/blob/master/docs/images/copy-button-article/verification-5.png)
 
-Ik heb het op een iPhone 8 met IOS 13.3 getest en op een iPad met IOS 13.4, beide op safari, en het blijkt dus wel te werken! 
+Ik heb het op een iPhone 8 met iOS 13.3 getest en op een iPad met iOS 13.4, beide op safari, en het blijkt dus wel te werken! 
 
 iPhone:
 
-![Image](./public/images/read-me/copy-support/verification-6.jpg)
+![Image](https://github.com/meessour/weekly-nerd-1920/blob/master/docs/images/copy-button-article/verification-6.jpg)
 
 iPad:
 
-![Image](./public/images/read-me/copy-support/verification-7.jpg)
+![Image](https://github.com/meessour/weekly-nerd-1920/blob/master/docs/images/copy-button-article/verification-7.jpg)
 
 Ik moest wel een paar keer klikken op de knop om het te laten werken, maar deed het uiteindelijk wel. Wel werkte het 100% van de tijd nadat ik vanuit het context menu op “Copy” klikte en via de drie-finger-pinch-gesture (nieuw sinds de nieuwste versie van iOS waarmee je tekst kan kopiëren). Direct nadat ik op “Copy” klikte, veranderde mijn klembord naar de huidige tijd (wat het voorbeeld van de code snippet gebruikt).
 
 iOS menu:
 
-![Image](./public/images/read-me/copy-support/verification-8.jpg)
+![Image](https://github.com/meessour/weekly-nerd-1920/blob/master/docs/images/copy-button-article/verification-8.jpg)
 
 #### Verwerking bevindingen
 
-De code snippet die ik gebruikt heb voor het testen (https://stackoverflow.com/a/36380702/11119707) heb ik uitgevoerd op firefox versie 72 en IOS 13.3 op safari. Op allebei deze browsers/toestellen werkte deze code snippet:
+De code snippet die ik gebruikt heb voor het testen (https://stackoverflow.com/a/36380702/11119707) heb ik uitgevoerd op Firefox versie 72 en iOS 13.3 op safari. Op allebei deze browsers/toestellen werkte deze code snippet:
 
-![Image](./public/images/read-me/copy-support/verwerk-1.png)
+![Image](https://github.com/meessour/weekly-nerd-1920/blob/master/docs/images/copy-button-article/verwerk-1.png)
 
 Dat betekent dat de volgende features ook allemaal werken op deze platformen, aangezien deze allemaal voorkwamen in de code snippet:
 *	Document API: execCommand 
@@ -143,9 +143,9 @@ Dat betekent dat de volgende features ook allemaal werken op deze platformen, aa
 
 Wat betekent dat voor Document API: copy event? Dit waren de resultaten volgens caniuse.com en developers.mozilla:
 
-![Image](./public/images/read-me/copy-support/verification-4.png)
+![Image](https://github.com/meessour/weekly-nerd-1920/blob/master/docs/images/copy-button-article/verification-4.png)
 
-Het percentage van de hoeveel gebruikers die dit kunnen gebruiken was 73.5%. Aangezien het werkt op Firefox 72 zou het betekenen dat dit percentage met 3.5% zou stijgen. Als het op alle versies van Firefox zou werken zou dit percentage stijgen met 4.4%. Door de support op IOS-safari 13.3 stijgt deze warde met 9.3%. Als het zou werken met oudere versies van IOS, zou deze waarde zelfs s tijgen met 12.9% (bron: https://caniuse.com/usage-table). Hier nog even alles op een rijtje:
+Het percentage van de hoeveel gebruikers die dit kunnen gebruiken was 73.5%. Aangezien het werkt op Firefox 72 zou het betekenen dat dit percentage met 3.5% zou stijgen. Als het op alle versies van Firefox zou werken zou dit percentage stijgen met 4.4%. Door de support op iOS-safari 13.3 stijgt deze warde met 9.3%. Als het zou werken met oudere versies van iOS, zou deze waarde zelfs s tijgen met 12.9% (bron: https://caniuse.com/usage-table). Hier nog even alles op een rijtje:
 
 | Platform | Percentage |
 | --- | --- |
@@ -160,9 +160,9 @@ Door deze bevindingen ligt het percentage nu minimaal 12.8% - 17.3% hoger. Het n
 
 Wat betekent dat voor DataTransfer API: setData? Dit waren de resultaten volgens caniuse.com:
 
-![Image](./public/images/read-me/copy-support/verification-5.png)
+![Image](https://github.com/meessour/weekly-nerd-1920/blob/master/docs/images/copy-button-article/verification-5.png)
 
-Het percentage van de hoeveel gebruikers die dit kunnen gebruiken was 51.4%, erg laag dus. Aangezien het werkt op Firefox 72 zou het betekenen dat dit percentage met 3.5% zou stijgen. Als het op alle versies van Firefox zou werken zou dit percentage stijgen met 4.4%. Door de support op IOS-safari 13.3 stijgt deze warde met 9.3%. Als het zou werken met oudere versies van IOS, zou deze waarde zelfs s tijgen met 12.9%. Ook werkte dit in versie 50 van chrome, dit bekent dat het percentage met maar liefst 19.5% tot 20.2% zou stijgen. (bron: https://caniuse.com/usage-table). Hier nog even alles op een rijtje:
+Het percentage van de hoeveel gebruikers die dit kunnen gebruiken was 51.4%, erg laag dus. Aangezien het werkt op Firefox 72 zou het betekenen dat dit percentage met 3.5% zou stijgen. Als het op alle versies van Firefox zou werken zou dit percentage stijgen met 4.4%. Door de support op iOS-safari 13.3 stijgt deze warde met 9.3%. Als het zou werken met oudere versies van iOS, zou deze waarde zelfs s tijgen met 12.9%. Ook werkte dit in versie 50 van chrome, dit bekent dat het percentage met maar liefst 19.5% tot 20.2% zou stijgen. (bron: https://caniuse.com/usage-table). Hier nog even alles op een rijtje:
 
 | Platform | Percentage |
 | --- | --- |
@@ -187,7 +187,7 @@ Door de voorafgaande hoofdstukken kunnen we een conclusie trekken over de aanpak
 | Bereikbaarheid (in %) | 83.7% en 88.9%. | 81.1% en 84.7%. |
 | Werkt niet op: | IE  | Safari + IE |
 
-Uit het onderzoek blijkt dat de Document API + DataTransfer API aanpak een groter bereik heeft en werkt op Safari. Dus op het eerste gezicht lijkt die aanpak beter te zijn. Toch werkt de Async Clipboard API aanpak asyncroon. Dit houdt in dat andere javascirpt code niet gehinderd/gepauzeert wordt zodra dit uitgevoerd wordt. Dit is wel het geval bij de Document API + DataTransfer API aanpak. Daarom ben ik tot de conclusie gekomen om de Async Clipboard API aanpak als eerste te gebruiken en de Document API + DataTransfer API aanpak te gebruiken als fallback hierop.
+Uit het onderzoek blijkt dat de Document API + DataTransfer API aanpak een groter bereik heeft en werkt op Safari. Dus op het eerste gezicht lijkt die aanpak beter te zijn. Toch werkt de Async Clipboard API aanpak asynchroon. Dit houdt in dat andere JavaScript code niet gehinderd/gepauzeerd wordt zodra dit uitgevoerd wordt. Dit is wel het geval bij de Document API + DataTransfer API aanpak. Daarom ben ik tot de conclusie gekomen om de Async Clipboard API aanpak als eerste te gebruiken en de Document API + DataTransfer API aanpak te gebruiken als fallback hierop.
 
 ### Fall back
 
@@ -198,17 +198,17 @@ Voordelen:
 *	Goed om als fallback te gebruiken
 
 Nadelen:
-*	De code nodig om dit uit te voeren werkt synchroon. Dit betekent dat het de javascript op de pagina stopt tot de taak voltooid is.
-*	De tekst moet gelezen worden vanuit de DOM en vervolgens op het klembord gezet worden. Er moet in dit geval een input aanwezig zijn, daarop gefocues worden en vervoglens de copy event uitvoeren. 
+*	De code nodig om dit uit te voeren werkt synchroon. Dit betekent dat het de JavaScript op de pagina stopt tot de taak voltooid is.
+*	De tekst moet gelezen worden vanuit de DOM en vervolgens op het klembord gezet worden. Er moet in dit geval een input aanwezig zijn, daarop gefocust worden en vervolgens de copy event uitvoeren. 
 *	Kan een prompt geven (Alleen IE doet dit, zie bron) die vraagt voor toestemming aan de gebruiker (zie afbeelding)
 
 Caniuse.com resultaten:
 
-![Image](./public/images/read-me/copy-support/fallback-caniuse.png)
+![Image](https://github.com/meessour/weekly-nerd-1920/blob/master/docs/images/copy-button-article/fallback-caniuse.png)
 
 Internet Explorer pop-up:
 
-![Image](./public/images/read-me/copy-support/popup-apple.png)
+![Image](https://github.com/meessour/weekly-nerd-1920/blob/master/docs/images/copy-button-article/popup-apple.png)
 
 ### Hoe werkt het?
 
@@ -221,7 +221,7 @@ Knop verberg ik origineel met `style="visibility:hidden`:
                     </a>
 ```
 
-Als javasciprt aanweig is haal ik de inline visibility property weg. Dit is het eerste wat uitgevoerd wordt vanwege de `init()`. De knop is werkt alleen als javascirpt aanwezig is, dus op deze manier is hij ook alleen zichtbaar als JS werkt.
+Als JavaScript aanwezig is haal ik de inline visibility property weg. Dit is het eerste wat uitgevoerd wordt vanwege de `init()`. De knop is werkt alleen als JavaScript aanwezig is, dus op deze manier is hij ook alleen zichtbaar als JS werkt.
 
 ```javascript
 init();
@@ -230,11 +230,11 @@ function init() {
     document.getElementById("copyButton").style.visibility = "";
 }
 ```
-Opacity was een alternatieve optie die beter zou zijn voor performance (bron: https://www.sitepoint.com/hide-elements-in-css/). Alleen de knop is nog wel klikbaar als `opacity: 0` is. Een andere optie was om `dispaly:hidden` te doen, alleen browser suppport was daar niet zo goed voor. Uiteindelijk heb ik `visibility:hidden` gekozen omdat het een excellente browser support heeft en redelijke goede performance score.
+Opacity was een alternatieve optie die beter zou zijn voor performance (bron: https://www.sitepoint.com/hide-elements-in-css/). Alleen de knop is nog wel klikbaar als `opacity: 0` is. Een andere optie was om `dispaly:hidden` te doen, alleen browser support was daar niet zo goed voor. Uiteindelijk heb ik `visibility:hidden` gekozen omdat het een excellente browser support heeft en redelijke goede performance score.
 
 #### Hoe wordt tekst gekopieerd?
 
-in de `init()` zet ik de text variabele van de pin. De pin is het laatste deel van de url, vandaar deze one-liner:
+in de `init()` zet ik de text variabele van de pin. De pin is het laatste deel van de URL, vandaar deze one-liner:
 ```javascript
 try {
         text = window.location.pathname.split("/").pop();
@@ -246,7 +246,7 @@ try {
 ```
 Als dit niet werkt wordt het opgevangen in een catch en blijft de button onzichtbaar.
 
-Als de gebruiker op de kopieer text knop klikt, wordt deze event aangeeropen:
+Als de gebruiker op de kopieer text knop klikt, wordt deze event aangeroepen:
 
 ```javascript
 document.getElementById("copyButton").onclick = function () {
@@ -333,15 +333,15 @@ document.addEventListener('copy', function (e) {
 });
 ```
 
-Eerst check ik of Async Clipboard API uitgevoerd kan worden door middel van:`if (navigator.clipboard)`. Deze event kan namelijk ook aangroepen worden door CRTL+C te gebruiken of via het rechtermuisknop menu te kopieren. Als dit niet ondersteund wordt check ik of ClipboardEvent ondersteund wordt: `(typeof ClipboardEvent === "function")`. Ik check hier of ClipboardEvent wordt gezien als een `function` of als `undefined`. Als dit aanwezig is wordt de volgende code uitgevoerd:
+Eerst check ik of Async Clipboard API uitgevoerd kan worden door middel van:`if (navigator.clipboard)`. Deze event kan namelijk ook aangeroepen worden door CRTL+C te gebruiken of via het rechtermuisknop menu te kopiëren. Als dit niet ondersteund wordt check ik of ClipboardEvent ondersteund wordt: `(typeof ClipboardEvent === "function")`. Ik check hier of ClipboardEvent wordt gezien als een `function` of als `undefined`. Als dit aanwezig is wordt de volgende code uitgevoerd:
 
 ```javascript
 e.clipboardData.setData('text/plain', text);
             
-e.preventDefault();  // default behaviour is to copy any selected text
+e.preventDefault();  // default behavior is to copy any selected text
 ```
 
-`e.clipboardData.setData` "hijacked" het kopieer event en vervangt het met zijn eigen waarde. Om er voor te zorgen dat de tekst die de gebruiker geselcteerd heeft neit gekopieerd wordt, gebruik ik: `e.preventDefault();`. 
+`e.clipboardData.setData` "hijacked" het kopieer event en vervangt het met zijn eigen waarde. Om er voor te zorgen dat de tekst die de gebruiker geselecteerd heeft niet gekopieerd wordt, gebruik ik: `e.preventDefault();`. 
 
 Als `ClipboardEvent` undefined is dan wordt de laatste fallback gebruikt. De laatste fallback werkt op een unieke manier en kan gezien worden als een "hack". Als blijkt dat de laatste fallback nodig is om te gebruiken wordt `setCopyInputField();` aangeroepen:
 
@@ -362,7 +362,7 @@ function setCopyInputField() {
     // Why is it here? To ensure:
     // 1. the element is able to have focus and selection.
     // 2. if element was to flash render it has minimal visual impact.
-    // 3. less flakyness with selection and copying which **might** occur if
+    // 3. less flakiness with selection and copying which **might** occur if
     //    the textarea element is not visible.
     //
     // The likelihood is the element won't even render, not even a
@@ -431,4 +431,4 @@ Er is nu geen spoor meer van het tekstveld te bekennen. Dit allemaal wordt in ee
 
 Op IE wordt er soms een pop-up getoond om toestemming te vragen aan de gebruiker. Als dit gebeurd kan je het tekstveld wel zien, zoals in deze afbeelding:
 
-![Image](./public/images/read-me/copy-support/popup-apple.png)
+![Image](https://github.com/meessour/weekly-nerd-1920/blob/master/docs/images/copy-button-article/popup-apple.png)
