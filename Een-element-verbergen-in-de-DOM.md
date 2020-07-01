@@ -1,7 +1,7 @@
 ## Introductie
 In een single page web app heb je soms te maken met het verbergen/tonen van verschillende soorten elementen. Hieronder is een GIF te zien van een single page web app die ik gemaakt heb waarbij elementen worden verborgen en getoond [(GitHub project)](https://github.com/meessour/real-time-web-1920)
 
-![Hiding and showing elements GIF(https://github.com/meessour/weekly-nerd-1920/blob/master/docs/images/copy-button-article/single-page-app.gif)
+![Hiding and showing elements GIF](https://github.com/meessour/weekly-nerd-1920/blob/master/docs/images/copy-button-article/single-page-app.gif)
 
 Maar wat is nou de correcte manier om elementen te verbergen/tonen? Moet het element via javascript uit de DOM gehaald worden of is een CSS styling toevoegen de betere optie? In dit artikel ga ik dit onderzoeken.
 
